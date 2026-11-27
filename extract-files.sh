@@ -79,43 +79,41 @@ function blob_fixup {
             [ "$2" = "" ] && return 0
             grep -q "libcamera_metadata_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcamera_metadata_shim.so" "${2}"
             ;;
-        vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so)
-            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
-            "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "android.hardware.sensors@1.0-convert-shared.so" "${2}"
-            "${PATCHELF}" --replace-needed "libtinyxml2.so" "libtinyxml2-v34.so" "${2}"
-            # Create symlink so libpq_cust.so resolves to libpq_cust_base.so
-            ln -sf libpq_cust_base.so "${2%/*}/../../libpq_cust.so"
-            ln -sf libpq_cust_base.so "${2%/*}/../../../lib/libpq_cust.so"
-            # Patch threadLoop to init PQInput/PQOutput when table-loads fail
-            python3 -c "
-import struct
-with open('${2}', 'r+b') as f:
-    f.seek(0x3873c)
-    f.write(struct.pack('<IIIIIII',
-        0x9140a279,  # add x25, x19, #0x28, lsl #12
-        0x913fe339,  # add x25, x25, #0xff8
-        0x1011f0e0,  # adr x0, 5c560
-        0xa9088320,  # stp x0, x0, [x25, #0x88]
-        0x2a1f03e1,  # mov w1, wzr
-        0x5280c402,  # mov w2, #0x620
-        0x94007023,  # bl memset
-    ))
-    # Extend BSS: p_memsz at ELF program header
-    f.seek(0)
-    hdr = f.read(64)
-    e_phoff = struct.unpack('<Q', hdr[32:40])[0]
-    e_phentsize = struct.unpack('<H', hdr[54:56])[0]
-    e_phnum = struct.unpack('<H', hdr[56:58])[0]
-    for i in range(e_phnum):
-        f.seek(e_phoff + i * e_phentsize)
-        ph = f.read(56)
-        p_type = struct.unpack('<I', ph[0:4])[0]
-        p_vaddr = struct.unpack('<Q', ph[16:24])[0]
-        if p_type == 1 and p_vaddr == 0x5bfe8:
-            f.seek(e_phoff + i * e_phentsize + 40)
-            f.write(struct.pack('<Q', 0xb98))
-            break
-"
+        vendor/lib*/hw/vendor.mediatek.hardware.pq_aidl-impl.so)
+            [ "$2" = "" ] && return 0
+            # Binary format-string fix: "[CRTC_%d] %s: ccorr not support\x00" (32B) ->
+            # "[CRTC_%d] ccorr not support\x00\x00\x00\x00\x00" (32B) so vfprintf only parses %d
+            python3 -c '
+import sys
+with open(sys.argv[1], "rb") as f:
+    data = f.read()
+old = b"[CRTC_%d] %s: ccorr not support\x00"
+new = b"[CRTC_%d] ccorr not support\x00\x00\x00\x00\x00"
+if old in data:
+    with open(sys.argv[1], "wb") as f:
+        f.write(data.replace(old, new, 1))
+' "${2}"
+            ;;
+        vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc)
+            [ "$2" = "" ] && return 0
+            sed -i 's/service vender\./service vendor./; s|interface aidl vendor\.mediatek\.hardware\.pq_aidl-service|interface aidl vendor.mediatek.hardware.pq_aidl.IPictureQuality_AIDL/default|' "$2"
+            ;;
+        vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek|\
+        vendor/lib*/hw/android.hardware.graphics.allocator-V2-mediatek.so|\
+        vendor/lib*/hw/mapper.mediatek.so|\
+        vendor/lib64/android.hardware.graphics.composer3-V3-ndk.so|\
+        vendor/lib*/egl/libGLES_mali.so|\
+        vendor/lib*/libgpud.so|\
+        vendor/lib*/vendor.mediatek.hardware.pq_aidl-V2-ndk.so|\
+        vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so|\
+        vendor/lib64/libmtkcam_grallocutils.so|\
+        vendor/lib*/libcodec2_fsr.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "android.hardware.graphics.common-V5-ndk.so" "android.hardware.graphics.common-V7-ndk.so" "${2}"
+            ;;
+        vendor/lib*/vendor.mediatek.hardware.pq_aidl-V7-ndk.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "android.hardware.graphics.common-V4-ndk.so" "android.hardware.graphics.common-V7-ndk.so" "${2}"
             ;;
         vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc)
             sed -i '/vts/Q' "$2"
@@ -144,7 +142,6 @@ with open('${2}', 'r+b') as f:
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "$2"
             ;;
         vendor/bin/mnld|\
-        vendor/lib*/libaalservice.so|\
         vendor/lib*/libcam.utils.sensorprovider.so|\
         vendor/lib*/hw/android.hardware.sensors@2.X-subhal-mediatek.so)
             [ "$2" = "" ] && return 0
@@ -165,10 +162,6 @@ with open('${2}', 'r+b') as f:
         vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service)
             "$PATCHELF" --replace-needed "android.hardware.power-V2-ndk_platform.so" "android.hardware.power-V2-ndk.so" "$2"
             ;;
-        vendor/lib64/hw/hwcomposer.mt6768.so)
-            [ "$2" = "" ] && return 0
-             grep -q "libprocessgroup_shim.so" "${2}" || "${PATCHELF}" --add-needed "libprocessgroup_shim.so" "${2}"
-            ;;
         vendor/bin/hw/android.hardware.gnss-service.mediatek|\
         vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so)
             [ "$2" = "" ] && return 0
@@ -177,6 +170,18 @@ with open('${2}', 'r+b') as f:
         vendor/bin/hw/mtkfusionrild)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --add-needed "libutils-v32.so" "${2}"
+            ;;
+    esac
+
+    case "$1" in
+        vendor/lib/librt_extamp_intf.so|\
+        vendor/lib*/libpqxmlparser.so|\
+        vendor/lib64/libsilkybrightnesscore.so|\
+        vendor/lib*/hw/vendor.mediatek.hardware.pq_aidl-impl.so|\
+        vendor/lib*/hw/audio.primary.mt6768.so|\
+        vendor/lib64/hw/hwcomposer.mt6768.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libtinyxml2.so" "libtinyxml2-v34.so" "${2}"
             ;;
     esac
 }
