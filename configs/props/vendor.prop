@@ -215,6 +215,7 @@ ro.vendor.fm.platform=mt6631
 # Media
 debug.stagefright.c2inputsurface=-1
 media.c2.dmabuf.padding=3072
+media.c2.hal.selection=aidl
 ro.vendor.jpeg_decode_sw_opt=2
 ro.vendor.mtk_config_max_dram_size=0x800000000
 ro.vendor.mtk_sec_video_path_support=1
