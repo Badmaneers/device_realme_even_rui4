@@ -39,3 +39,10 @@ getrlimit: 1
 newfstatat: 1
 fstat: 1
 fstatfs: 1
+unlinkat: 1
+#ifdef OPLUS_FEATURE_VIDEO_LOG
+#liliang@MULTIMEDIA.MMSERVER.PLAYER, 2022/10/08, Add for Video Input Dump arm
+flock: 1
+#endif /*OPLUS_FEATURE_VIDEO_LOG*/
+sched_setscheduler: 1
+mkdirat: 1
