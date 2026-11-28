@@ -563,6 +563,7 @@ vendor/lib64/libSonyIMX519PdafLibrary.so
 vendor/lib64/libSonyIMX519PdafLibraryWrapper.so
 vendor/lib64/libVDBlurless.so
 vendor/lib64/lib_bsscore.so
+vendor/lib64/libabfadp.so
 vendor/lib64/libasn1c_core.so
 vendor/lib64/libasn1c_mapi.so
 vendor/lib64/libasn1c_mdmi.so
@@ -583,6 +584,7 @@ vendor/lib64/libcam.pdtblgen.so
 vendor/lib64/libcam.utils.sensorprovider.so
 vendor/lib64/libcam.vhdr.so
 vendor/lib64/libcamalgo.3dnr.so
+vendor/lib64/libcamalgo.abf.so
 vendor/lib64/libcamalgo.dngop.so
 vendor/lib64/libcamalgo.eis.so
 vendor/lib64/libcamalgo.fdft.so
@@ -624,6 +626,7 @@ vendor/lib64/libfeature_rss.so
 vendor/lib64/libfeatureiodrv_mem.so
 vendor/lib64/libhwconfigurationutil.so
 vendor/lib64/libmpbase.so
+vendor/lib64/libmtkcam.debugwrapper.so
 vendor/lib64/libmtkcam.eventcallback.so
 vendor/lib64/libmtkcam.featurepipe.capture.so
 vendor/lib64/libmtkcam.featurepipe.depthmap.so
@@ -741,11 +744,11 @@ vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
 vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc
 vendor/etc/init/gpuserv-default.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
-vendor/etc/mali_platform.config
-vendor/etc/pq_flag.xml
 -vendor/etc/vintf/manifest/manifest_allocator.xml
 -vendor/etc/vintf/manifest/manifest_hwcomposer.xml
 -vendor/etc/vintf/manifest/mapper.mediatek.xml
+vendor/etc/mali_platform.config
+vendor/etc/pq_flag.xml
 vendor/lib/egl/egl.cfg
 vendor/lib/egl/libGLES_mali.so
 vendor/lib/egl/libGLES_meow.so
@@ -2287,7 +2290,6 @@ vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.0.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.1.so
 
 # Media
-vendor/bin/vpud
 vendor/etc/init/vpud.rc
 vendor/lib/libHEVCdec_sa.ca7.android.so
 vendor/lib/libJpgEncPipe.so
@@ -2331,10 +2333,11 @@ vendor/lib64/libvpu5.so
 # Media (Codec2)
 odm/lib/vendor.oplus.hardware.performance-V1-ndk_platform.so;MODULE_SUFFIX=_vendor
 odm/lib64/vendor.oplus.hardware.performance-V1-ndk_platform.so;MODULE_SUFFIX=_vendor
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
-vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
--vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml
+vendor/bin/hw/android.hardware.media.c2-mediatek-64b
+vendor/bin/v3avpud
+vendor/etc/init/android.hardware.media.c2-mediatek.rc
+vendor/etc/init/v3avpud.rc
+-vendor/etc/vintf/manifest/manifest_media_c2_default.xml
 vendor/etc/mtk_omx_core.cfg
 vendor/lib/libMtkOmxAdpcmDec.so
 vendor/lib/libMtkOmxAlacDec.so
@@ -2357,6 +2360,9 @@ vendor/lib/libcodec2_vpp_mi_plugin.so
 vendor/lib/libcodec2_vpp_qt_plugin.so
 vendor/lib/libcodec2_vpp_rs_plugin.so
 vendor/lib/libformatter.so
+vendor/lib/libvcodec_utility_v3a.so
+vendor/lib/libvcodecdrv_v3a.so
+vendor/lib/libvpudv3a_vcodec.so
 vendor/lib64/libMtkOmxCore.so
 vendor/lib64/libcodec2_fsr.so
 vendor/lib64/libcodec2_mtk_c2store.so
@@ -2373,6 +2379,8 @@ vendor/lib64/libcodec2_vpp_mi_plugin.so
 vendor/lib64/libcodec2_vpp_qt_plugin.so
 vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libformatter.so
+vendor/lib64/libvcodec_utility_v3a.so
+vendor/lib64/libvcodecdrv_v3a.so
 
 # MMS
 vendor/bin/hw/vendor.mediatek.hardware.mms-service
@@ -2492,6 +2500,7 @@ vendor/etc/init/init.udc_lib.rc
 vendor/etc/init/md_monitor.rc
 vendor/etc/init/mtkrild.rc
 vendor/etc/init/muxreport.rc
+-vendor/etc/vintf/manifest/manifest_radio_aidl.xml
 vendor/etc/ecc_list.xml
 vendor/etc/ecc_list_OP01.xml
 vendor/etc/ecc_list_OP02.xml
@@ -2543,6 +2552,7 @@ vendor/lib/libsysenv.so
 vendor/lib/libtranslator_mapi_v3.0.so
 vendor/lib/libtranslator_mdmi_v2.8.2.so
 vendor/lib/libtranslator_utils.so
+vendor/lib64/libmnl.so:vendor/lib64/libmnl-mtk.so;FIX_SONAME;
 vendor/lib64/libcapctrl.so
 vendor/lib64/libcares_naptr.so
 vendor/lib64/libcarrierconfig.so
@@ -2551,13 +2561,13 @@ vendor/lib64/libcharon-ss.so
 vendor/lib64/libcrypto-ss.so
 vendor/lib64/libcurl-ss.so
 vendor/lib64/libcvsd_mtk.so
+vendor/lib64/libgwsdv2-ril.so
 vendor/lib64/libhydra.so
 vendor/lib64/liblpcnr.so
 vendor/lib64/libmfllcore.so
 vendor/lib64/libmipc.so
 vendor/lib64/libmmprofile.so
 vendor/lib64/libmnetlink_v104.so
-vendor/lib64/libmnl.so:vendor/lib64/libmnl-mtk.so;FIX_SONAME;
 vendor/lib64/libmsbc_mtk.so
 vendor/lib64/libmsnr.so
 vendor/lib64/libmtcloader.so
@@ -2589,9 +2599,31 @@ vendor/lib64/libvia-ril.so
 vendor/lib64/libviamipc-ril.so
 vendor/lib64/libwpfa.so
 vendor/lib64/vendor.mediatek.hardware.log@1.0.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.assist-V2-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.atci-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.cap-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.data-V3-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.dch-V2-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.em-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.ims-V2-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.messaging-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.modem-V3-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.mwi-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.network-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.rcs-V2-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.rsu-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.se-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V2-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
+vendor/lib64/vendor.oplus.hardware.appradioaidl-V1-ndk.so
 vendor/lib64/vendor.oplus.hardware.radio-V1-ndk_platform.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.oplus.hardware.radio-V2-ndk.so
+vendor/lib64/vendor.oplus.hardware.radio.satellite.rsmc-V1-ndk.so
+vendor/lib64/vendor.oplus.hardware.radio.satellite.zb-V2-ndk.so
 
 # Secure Element
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek

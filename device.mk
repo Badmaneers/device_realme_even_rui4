@@ -227,10 +227,17 @@ include $(DEVICE_PATH)/configs/props/vendor_logtag.mk
 
 # Media
 PRODUCT_PACKAGES += \
+    android.hardware.media.c2-V1-ndk.vendor \
+    android.hardware.media.c2@1.0.vendor \
     android.hardware.media.c2@1.1.vendor \
     android.hardware.media.c2@1.2.vendor \
+    android.hardware.media.bufferpool2-V2-ndk.vendor \
+    libcodec2_aidl.vendor \
+    libcodec2_hal_common.vendor \
+    libcodec2_hidl@1.0.vendor \
     libcodec2_hidl@1.1.vendor \
     libcodec2_hidl@1.2.vendor \
+    libstagefright_aidl_bufferpool2.vendor \
     libavservices_minijail.vendor \
     libstagefright_softomx_plugin.vendor \
     libsfplugin_ccodec_utils.vendor \
@@ -357,6 +364,16 @@ PRODUCT_COPY_FILES += \
 
 # Radio
 PRODUCT_PACKAGES += \
+    android.hardware.radio-V3-ndk.vendor \
+    android.hardware.radio.config-V3-ndk.vendor \
+    android.hardware.radio.data-V3-ndk.vendor \
+    android.hardware.radio.ims-V2-ndk.vendor \
+    android.hardware.radio.messaging-V3-ndk.vendor \
+    android.hardware.radio.modem-V3-ndk.vendor \
+    android.hardware.radio.network-V3-ndk.vendor \
+    android.hardware.radio.sap-V1-ndk.vendor \
+    android.hardware.radio.sim-V3-ndk.vendor \
+    android.hardware.radio.voice-V3-ndk.vendor \
     android.hardware.radio.config@1.3.vendor \
     android.hardware.radio@1.6.vendor
 
