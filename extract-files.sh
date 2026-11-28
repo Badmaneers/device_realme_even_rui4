@@ -125,10 +125,6 @@ if old in data:
         vendor/etc/init/android.hardware.neuralnetworks@1.3-service-mtk-neuron.rc)
             sed -i 's/start/enable/' "$2"
             ;;
-        vendor/bin/hw/android.hardware.media.c2@1.2-mediatek|vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b)
-            "${PATCHELF}" --add-needed "libstagefright_foundation-v33.so" "${2}"
-            "${PATCHELF}" --replace-needed "libavservices_minijail_vendor.so" "libavservices_minijail.so" "${2}"
-            ;;
         lib64/libem_support_jni.so)
             "${PATCHELF}" --add-needed "libjni_shim.so" "${2}"
             ;;
@@ -167,9 +163,18 @@ if old in data:
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "android.hardware.gnss-V1-ndk_platform.so" "android.hardware.gnss-V1-ndk.so" "${2}"
             ;;
-        vendor/bin/hw/mtkfusionrild)
+        vendor/lib64/librilfusion.so)
             [ "$2" = "" ] && return 0
-            "${PATCHELF}" --add-needed "libutils-v32.so" "${2}"
+            # NOP b.ne at 0x8f0f8 in rilAidlUtils::checkIfSetAllAospResponseDone(int)
+            # so core Radio AIDL services register cleanly
+            python3 -c '
+import sys
+with open(sys.argv[1], "r+b") as f:
+    f.seek(0x8f0f8)
+    if f.read(4) == b"\x41\x02\x00\x54":
+        f.seek(0x8f0f8)
+        f.write(b"\x1f\x20\x03\xd5")
+' "${2}"
             ;;
     esac
 
