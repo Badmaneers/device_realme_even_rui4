@@ -101,11 +101,7 @@
 /dev/v4l-subdev* 0660 camera system
 
 #v4l2 codec
-/dev/vcu    0660 camera system
-
-#vdec-fmt
-/dev/vdec-fmt   0660 media system
-/dev/fmt_sync   0660 system system
+/dev/vcu    0660 media system
 
 # Raw HID devices
 /dev/hidraw*              0660   system     system
@@ -161,7 +157,16 @@
 #GPIO
 /dev/mtgpio               0600   radio      root
 
+#MDP
+/dev/mtk_mdp              0660   system     system
+/dev/mdp_sync             0660   system     system
+
 # Camera
+/dev/camera-mem           0660   system     camera
+/dev/camera-isp           0660   system     camera
+/dev/camera-dpe           0660   system     camera
+/dev/camera-fdvt          0660   system     camera
+/dev/ccu                  0660   system     camera
 /dev/camera_eeprom*       0660   system     camera
 /dev/seninf_n3d           0660   system     camera
 
@@ -170,10 +175,25 @@
 /dev/ttyRB*               0660   radio      radio
 
 # Mali node
-/dev/mali                 0666   system     graphics
+/dev/mali0                0666   system     graphics
 
 # Change ION driver permission
 /dev/ion                  0666   system     graphics
+
+# DMA-BUF Heaps
+/dev/dma_heap/mtk_mm                        0444   system     system
+/dev/dma_heap/mtk_mm-uncached               0444   system     system
+/dev/dma_heap/mtk_svp_page-uncached         0444   system     system
+/dev/dma_heap/mtk_prot_page-uncached        0444   system     system
+/dev/dma_heap/mtk_svp_region                0444   system     system
+/dev/dma_heap/mtk_svp_region-aligned        0444   system     system
+/dev/dma_heap/mtk_prot_region               0444   system     system
+/dev/dma_heap/mtk_prot_region-aligned       0444   system     system
+/dev/dma_heap/mtk_wfd_region                0444   system     system
+/dev/dma_heap/mtk_wfd_region-aligned        0444   system     system
+/dev/dma_heap/mtk_wfd_page-uncached         0444   system     system
+/dev/dma_heap/mtk_tui_region                0444   system     system
+/dev/dma_heap/mtk_tui_region-aligned        0444   system     system
 
 #touch
 /dev/touch                0660   root       system
