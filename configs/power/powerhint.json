@@ -22,7 +22,8 @@
         "500000"
       ],
       "DefaultIndex": 0,
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "CPULittleClusterMinFreq",
@@ -45,7 +46,8 @@
         "774000",
         "500000"
       ],
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "CPUBigClusterMaxFreq",
@@ -69,7 +71,8 @@
         "850000"
       ],
       "DefaultIndex": 0,
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "CPUBigClusterMinFreq",
@@ -92,7 +95,8 @@
         "909000",
         "850000"
       ],
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "GPUSchedMode",
@@ -111,10 +115,10 @@
         "100",
         "75",
         "50",
-        "0"
+        "25"
       ],
-      "ResetOnInit": true,
-      "DefaultIndex": 0
+      "DefaultIndex": 1,
+      "ResetOnInit": true
     },
     {
       "Name": "GPUDVFSInterval",
@@ -124,18 +128,84 @@
         "75",
         "50"
       ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GPUBoostOpp",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "0",
+        "6",
+        "12",
+        "18",
+        "24",
+        "30"
+      ],
       "ResetOnInit": true,
-      "DefaultIndex": 0
+      "HoldFd": true
+    },
+    {
+      "Name": "GPUCapOpp",
+      "Path": "/sys/kernel/ged/hal/custom_upbound_gpu_freq",
+      "Values": [
+        "0",
+        "6",
+        "12",
+        "18",
+        "24",
+        "30"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "HoldFd": true
+    },
+    {
+      "Name": "DRAMFreqMin",
+      "Path": "/sys/class/devfreq/mtk-dvfsrc-devfreq/min_freq",
+      "Values": [
+        "3600000000",
+        "2400000000",
+        "1534000000"
+      ],
+      "ResetOnInit": true,
+      "HoldFd": true
+    },
+    {
+      "Name": "DRAMFreqMax",
+      "Path": "/sys/class/devfreq/mtk-dvfsrc-devfreq/max_freq",
+      "Values": [
+        "3600000000",
+        "2400000000",
+        "1534000000"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "CCIFreqMode",
       "Path": "/proc/cpufreq/cpufreq_cci_mode",
       "Values": [
-        "0",
-        "1"
+        "1",
+        "0"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true,
-      "DefaultIndex": 0
+      "HoldFd": true
+    },
+    {
+      "Name": "CPUPowerMode",
+      "Path": "/proc/cpufreq/cpufreq_power_mode",
+      "Values": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "TAUclampMin",
@@ -143,11 +213,26 @@
       "Values": [
         "100",
         "75",
+        "60",
         "50",
+        "40",
         "25",
+        "10",
         "0"
       ],
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
+    },
+    {
+      "Name": "TAUclampLat",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "FGUclampMin",
@@ -155,11 +240,26 @@
       "Values": [
         "100",
         "75",
+        "60",
         "50",
+        "40",
         "25",
+        "10",
         "0"
       ],
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
+    },
+    {
+      "Name": "FGUclampLat",
+      "Path": "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "BGUclampMin",
@@ -171,7 +271,35 @@
         "25",
         "0"
       ],
-      "ResetOnInit": true
+      "ResetOnInit": true,
+      "HoldFd": true
+    },
+    {
+      "Name": "BGUclampMax",
+      "Path": "/dev/cpuctl/background/cpu.uclamp.max",
+      "Values": [
+        "max",
+        "50",
+        "40",
+        "25"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true,
+      "HoldFd": true
+    },
+    {
+      "Name": "CDUclampMin",
+      "Path": "/dev/cpuctl/camera-daemon/cpu.uclamp.min",
+      "Values": [
+        "100",
+        "75",
+        "50",
+        "25",
+        "0"
+      ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true,
+      "HoldFd": true
     },
     {
       "Name": "PowerHALMainState",
@@ -220,13 +348,19 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 0,
-      "Value": "2000000"
+      "Value": "1532000"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "CPULittleClusterMaxFreq",
       "Duration": 0,
-      "Value": "1800000"
+      "Value": "1450000"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "GPUCapOpp",
+      "Duration": 0,
+      "Value": "12"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -235,28 +369,190 @@
       "Value": "1"
     },
     {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "CPUPowerMode",
+      "Duration": 0,
+      "Value": "2"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPUBigClusterMaxFreq",
+      "Duration": 0,
+      "Value": "2000000"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "2000000"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPULittleClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "GPUBoostOpp",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "GPUCapOpp",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "DRAMFreqMin",
+      "Duration": 0,
+      "Value": "3600000000"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CCIFreqMode",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPUPowerMode",
+      "Duration": 0,
+      "Value": "3"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "TAUclampMin",
+      "Duration": 0,
+      "Value": "100"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "FGUclampMin",
+      "Duration": 0,
+      "Value": "75"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "GPUSchedMode",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPUBigClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1443000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPULittleClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1450000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "GPUCapOpp",
+      "Duration": 0,
+      "Value": "18"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "DRAMFreqMax",
+      "Duration": 0,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPUPowerMode",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "TAUclampLat",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "FGUclampLat",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "BGUclampMax",
+      "Duration": 0,
+      "Value": "40"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "CPUBigClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1295000"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "CPULittleClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1375000"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "GPUCapOpp",
+      "Duration": 0,
+      "Value": "24"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "DRAMFreqMax",
+      "Duration": 0,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "TAUclampLat",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "FGUclampLat",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "CDUclampMin",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 0,
-      "Value": "1275000"
+      "Value": "1175000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1443000"
+      "Value": "1354000"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterMaxFreq",
+      "Node": "GPUBoostOpp",
       "Duration": 0,
-      "Value": "1625000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterMaxFreq",
-      "Duration": 0,
-      "Value": "2000000"
+      "Value": "24"
     },
     {
       "PowerHint": "INTERACTION",
@@ -266,45 +562,159 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "FGUclampMin",
+      "Node": "TAUclampMin",
       "Duration": 0,
-      "Value": "50"
+      "Value": "40"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "TAUclampMin",
+      "Node": "FGUclampMin",
       "Duration": 0,
-      "Value": "50"
+      "Value": "25"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "2000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "2000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMaxFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1800000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 3000,
-      "Value": "1800000"
+      "Duration": 2000,
+      "Value": "1625000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUBoostOpp",
+      "Duration": 2000,
+      "Value": "12"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUCapOpp",
+      "Duration": 2000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "DRAMFreqMin",
+      "Duration": 2000,
+      "Value": "3600000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "DRAMFreqMax",
+      "Duration": 2000,
+      "Value": "3600000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CCIFreqMode",
+      "Duration": 2000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUPowerMode",
+      "Duration": 2000,
+      "Value": "3"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TAUclampMin",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "100"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "FGUclampMin",
+      "Duration": 2000,
+      "Value": "60"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "BGUclampMax",
+      "Duration": 2000,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "APP_START",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "APP_START",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1450000"
+    },
+    {
+      "PowerHint": "APP_START",
+      "Node": "DRAMFreqMin",
+      "Duration": 1500,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "APP_START",
+      "Node": "CCIFreqMode",
+      "Duration": 1500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "APP_START",
+      "Node": "TAUclampMin",
+      "Duration": 1500,
+      "Value": "75"
+    },
+    {
+      "PowerHint": "APP_START",
+      "Node": "FGUclampMin",
+      "Duration": 1500,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "UI_ANIMATION",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 500,
+      "Value": "1275000"
+    },
+    {
+      "PowerHint": "UI_ANIMATION",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 500,
+      "Value": "1443000"
+    },
+    {
+      "PowerHint": "UI_ANIMATION",
+      "Node": "GPUBoostOpp",
+      "Duration": 500,
+      "Value": "24"
+    },
+    {
+      "PowerHint": "UI_ANIMATION",
+      "Node": "TAUclampMin",
+      "Duration": 500,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "UI_ANIMATION",
+      "Node": "FGUclampMin",
+      "Duration": 500,
+      "Value": "40"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -325,10 +735,331 @@
       "Value": "1"
     },
     {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GPUBoostOpp",
+      "Duration": 0,
+      "Value": "12"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "DRAMFreqMin",
+      "Duration": 0,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "TAUclampMin",
+      "Duration": 0,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "FGUclampMin",
+      "Duration": 0,
+      "Value": "40"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1275000"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "1443000"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "GPUSchedMode",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "GPUSchedPeriod",
+      "Duration": 0,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "GPUDVFSInterval",
+      "Duration": 0,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "GPUBoostOpp",
+      "Duration": 0,
+      "Value": "12"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "DRAMFreqMin",
+      "Duration": 0,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "CCIFreqMode",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "CPUPowerMode",
+      "Duration": 0,
+      "Value": "3"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "TAUclampMin",
+      "Duration": 0,
+      "Value": "60"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "BGUclampMax",
+      "Duration": 0,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 5000,
+      "Value": "2000000"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 5000,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "DRAMFreqMin",
+      "Duration": 5000,
+      "Value": "3600000000"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "CCIFreqMode",
+      "Duration": 5000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "CPUPowerMode",
+      "Duration": 5000,
+      "Value": "3"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "TAUclampMin",
+      "Duration": 5000,
+      "Value": "100"
+    },
+    {
+      "PowerHint": "GAME_LOADING",
+      "Node": "BGUclampMax",
+      "Duration": 5000,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1900000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1625000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "DRAMFreqMin",
+      "Duration": 1500,
+      "Value": "3600000000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CCIFreqMode",
+      "Duration": 1500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CDUclampMin",
+      "Duration": 1500,
+      "Value": "100"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "TAUclampMin",
+      "Duration": 1500,
+      "Value": "75"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "BGUclampMax",
+      "Duration": 1500,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 1000,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1000,
+      "Value": "1500000"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "DRAMFreqMin",
+      "Duration": 1000,
+      "Value": "3600000000"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CCIFreqMode",
+      "Duration": 1000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CDUclampMin",
+      "Duration": 1000,
+      "Value": "75"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "TAUclampMin",
+      "Duration": 1000,
+      "Value": "60"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "BGUclampMax",
+      "Duration": 1000,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_LOW",
+      "Node": "CDUclampMin",
+      "Duration": 0,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_MID",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1050000"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_MID",
+      "Node": "CDUclampMin",
+      "Duration": 0,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_MID",
+      "Node": "DRAMFreqMin",
+      "Duration": 0,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1275000"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "1354000"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "CDUclampMin",
+      "Duration": 0,
+      "Value": "75"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "DRAMFreqMin",
+      "Duration": 0,
+      "Value": "2400000000"
+    },
+    {
+      "PowerHint": "AUDIO_LAUNCH",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 500,
+      "Value": "1175000"
+    },
+    {
+      "PowerHint": "AUDIO_LAUNCH",
+      "Node": "FGUclampMin",
+      "Duration": 500,
+      "Value": "40"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "PowerHALAudioState",
+      "Duration": 0,
+      "Value": "AUDIO_STREAMING_LOW_LATENCY"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "950000"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "FGUclampMin",
+      "Duration": 0,
+      "Value": "25"
+    },
+    {
       "PowerHint": "DOUBLE_TAP_TO_WAKE",
       "Node": "DoubleTapToWakeEnable",
       "Duration": 0,
       "Value": "1"
+    }
+  ],
+  "AdpfConfig": [
+    {
+      "Name": "DEFAULT",
+      "PID_On": true,
+      "PID_Po": 5.0,
+      "PID_Pu": 3.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 200,
+      "PID_I_High": 512,
+      "PID_I_Low": -120,
+      "PID_Do": 500.0,
+      "PID_Du": 0.0,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
+      "UclampMin_On": true,
+      "UclampMin_Init": 100,
+      "UclampMin_High": 512,
+      "UclampMin_Low": 0,
+      "ReportingRateLimitNs": 166666660,
+      "TargetTimeFactor": 1.0,
+      "StaleTimeFactor": 10.0,
+      "HeuristicBoost_On": false,
+      "HeuristicRampup": false,
+      "GpuBoost": false
     }
   ]
 }
