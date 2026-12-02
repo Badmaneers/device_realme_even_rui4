@@ -138,8 +138,7 @@ if old in data:
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "$2"
             ;;
         vendor/bin/mnld|\
-        vendor/lib*/libcam.utils.sensorprovider.so|\
-        vendor/lib*/hw/android.hardware.sensors@2.X-subhal-mediatek.so)
+        vendor/lib*/libcam.utils.sensorprovider.so)
             [ "$2" = "" ] && return 0
            "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "android.hardware.sensors@1.0-convert-shared.so" "${2}"
             ;;
