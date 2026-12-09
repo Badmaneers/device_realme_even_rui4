@@ -1,6 +1,7 @@
 # Charging
 genfscon sysfs /devices/platform/charger/power_supply/ac                                    u:object_r:vendor_sysfs_ac_supply:s0
 genfscon sysfs /devices/platform/charger/power_supply/battery                               u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt6358-gauge/power_supply/mtk-gauge u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/charger/power_supply/usb                                   u:object_r:vendor_sysfs_usb_supply:s0
 genfscon proc /batt_param_noplug                                                            u:object_r:vendor_proc_batt_param:s0
 genfscon proc /charger                                                                      u:object_r:vendor_proc_charger:s0
