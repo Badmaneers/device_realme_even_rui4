@@ -93,6 +93,11 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_extension.even)
 
 PRODUCT_PACKAGES += \
+    android.hardware.camera.common-V1-ndk.vendor \
+    android.hardware.camera.common-V2-ndk.vendor \
+    android.hardware.camera.device-V3-ndk.vendor \
+    android.hardware.camera.metadata-V3-ndk.vendor \
+    android.hardware.camera.provider-V3-ndk.vendor \
     android.hardware.camera.common@1.0.vendor \
     android.hardware.camera.device@3.6.vendor \
     android.hardware.camera.provider@2.6.vendor \
@@ -117,6 +122,7 @@ PRODUCT_PACKAGES += \
     libpq_cust_lib64
 
 PRODUCT_PACKAGES += \
+    android.hardware.graphics.composer3-V3-ndk.vendor \
     android.hardware.graphics.allocator@4.0.vendor \
     libvulkan \
     libdrm.vendor \
@@ -174,6 +180,7 @@ PRODUCT_PACKAGES += \
     android.hardware.gnss@2.0.vendor \
     android.hardware.gnss@2.1.vendor \
     android.hardware.gnss-V1-ndk.vendor \
+    vendor.mediatek.hardware.lbs@1.0.vendor \
     libcurl.vendor
 
 # Health
@@ -376,7 +383,11 @@ PRODUCT_PACKAGES += \
     android.hardware.radio.sap-V1-ndk.vendor \
     android.hardware.radio.sim-V3-ndk.vendor \
     android.hardware.radio.voice-V3-ndk.vendor \
-    android.hardware.radio@1.5.vendor
+    android.hardware.radio@1.5.vendor \
+    vendor.mediatek.hardware.mtkradioex@2.0.vendor \
+    vendor.mediatek.hardware.mtkradioex@3.0.vendor \
+    vendor.oplus.hardware.appradioaidl-V1-ndk.vendor \
+    vendor.oplus.hardware.radio-V2-ndk.vendor
 
 # RCS 
 PRODUCT_PACKAGES += \
@@ -410,6 +421,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libshim_sensors \
     libsensorndkbridge \
+    android.hardware.sensors-V2-ndk.vendor \
     android.hardware.sensors@2.0-ScopedWakelock.vendor \
     android.hardware.sensors@1.0.vendor \
     android.hardware.sensors@2.1.vendor \
@@ -502,6 +514,11 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
+
+# MediaTek
+PRODUCT_PACKAGES += \
+    vendor.mediatek.hardware.log@1.0.vendor \
+    vendor.mediatek.hardware.netdagent@1.0.vendor
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/realme/even/even-vendor.mk)
