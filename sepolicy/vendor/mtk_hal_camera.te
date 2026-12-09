@@ -16,4 +16,3 @@ get_prop(mtk_hal_camera, system_oplus_camera_prop)
 
 allow mtk_hal_camera fwk_sensor_service:service_manager find;
 binder_call(mtk_hal_camera, system_server)
-dontaudit mtk_hal_camera default_prop:file { read open getattr map };
