@@ -869,6 +869,7 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so
+vendor/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk
 
 # DMC
 vendor/bin/dmc_core
