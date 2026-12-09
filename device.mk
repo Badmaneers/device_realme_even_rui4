@@ -119,6 +119,7 @@ PRODUCT_PACKAGES += \
     libpq_cust_lib64
 
 PRODUCT_PACKAGES += \
+    vendor.oplus.hardware.displaypanelfeature-V1-ndk.vendor \
     android.hardware.graphics.composer3-V3-ndk.vendor \
     android.hardware.graphics.allocator@4.0.vendor \
     libvulkan \
