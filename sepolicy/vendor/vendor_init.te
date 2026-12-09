@@ -14,3 +14,5 @@ get_prop(vendor_init, vendor_variant_prop)
 set_prop(vendor_init, vendor_mtk_pq_prop)
 
 set_prop(vendor_init, vendor_oplus_prop)
+
+allow vendor_init mtk_radio_device:lnk_file unlink;
