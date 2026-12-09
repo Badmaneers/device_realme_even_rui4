@@ -13,3 +13,6 @@ r_dir_file(mtk_hal_camera, vendor_proc_oplus_version)
 set_prop(mtk_hal_camera, vendor_oplus_prop)
 get_prop(mtk_hal_camera, vendor_oplus_prop)
 get_prop(mtk_hal_camera, system_oplus_camera_prop)
+
+allow mtk_hal_camera fwk_sensor_service:service_manager find;
+binder_call(mtk_hal_camera, system_server)
