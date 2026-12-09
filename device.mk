@@ -499,6 +499,7 @@ PRODUCT_PACKAGES += \
     android.hardware.tetheroffload.control@1.1.vendor \
     android.hardware.wifi-service \
     wpa_supplicant \
+    wpa_supplicant.conf \
     hostapd \
     libwifi-hal-wrapper
 
