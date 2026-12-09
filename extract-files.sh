@@ -116,9 +116,6 @@ if old in data:
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "android.hardware.graphics.common-V4-ndk.so" "android.hardware.graphics.common-V7-ndk.so" "${2}"
             ;;
-        vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc)
-            sed -i '/vts/Q' "$2"
-            ;;
         vendor/lib64/libmtkcam_featurepolicy.so)
             [ "$2" = "" ] && return 0
             # evaluateCaptureConfiguration()
