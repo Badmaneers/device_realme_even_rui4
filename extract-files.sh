@@ -119,8 +119,30 @@ if old in data:
             sed -i '/vts/Q' "$2"
             ;;
         vendor/lib64/libmtkcam_featurepolicy.so)
+            [ "$2" = "" ] && return 0
             # evaluateCaptureConfiguration()
             sed -i "s/\x34\xE8\x87\x40\xB9/\x34\x28\x02\x80\x52/" "$2"
+            # Stub oplus*Orms* calls that block 5s waiting for missing IOsenseAidlHalReporter
+            python3 -c "
+with open('$2', 'r+b') as f:
+    stub = b'\x00\x00\x80\x52\xc0\x03\x5f\xd6'
+    for off in [0x83c70, 0x85280, 0x85730, 0x861d0, 0x869f0]:
+        f.seek(off)
+        f.write(stub)
+"
+            ;;
+        vendor/lib64/libcam.hal3a.v3.so)
+            [ "$2" = "" ] && return 0
+            # Paramctrl::prepareHw_PerFrame_OBC_2: force OBC2 ON whenever fgRPGEnable == 0
+            python3 -c "
+with open('$2', 'r+b') as f:
+    nop = b'\x1f\x20\x03\xd5'
+    for off in [0x1b90a8, 0x1b90ac, 0x1b90b0, 0x1b90b4, 0x1b90c4, 0x1b90c8]:
+        f.seek(off)
+        f.write(nop)
+    f.seek(0x1b90cc)
+    f.write(b'\x0d\x00\x00\x14')
+"
             ;;
         vendor/etc/init/android.hardware.neuralnetworks@1.3-service-mtk-neuron.rc)
             sed -i 's/start/enable/' "$2"
