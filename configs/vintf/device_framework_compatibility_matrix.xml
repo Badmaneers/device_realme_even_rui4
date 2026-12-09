@@ -8,6 +8,15 @@
             <instance>oplus_app_slot2</instance>
         </interface>
     </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.oplus.hardware.appradioaidl</name>
+        <version>1</version>
+        <interface>
+            <name>IOplusAppRadio</name>
+            <instance>OplusAppRadio0</instance>
+            <instance>OplusAppRadio1</instance>
+        </interface>
+    </hal>
     <hal format="hidl">
         <name>vendor.oplus.hardware.biometrics.fingerprint</name>
         <version>2.1</version>
@@ -61,6 +70,15 @@
             <name>IOplusRadio</name>
             <instance>oplus_slot1</instance>
             <instance>oplus_slot2</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.oplus.hardware.radio</name>
+        <version>2</version>
+        <interface>
+            <name>IOplusRadio</name>
+            <instance>OplusRadio0</instance>
+            <instance>OplusRadio1</instance>
         </interface>
     </hal>
     <hal format="hidl">
