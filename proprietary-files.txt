@@ -514,11 +514,6 @@ vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice_aidl@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.isphal_aidl@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.postproc_aidl@1.0-impl.so
 vendor/lib64/mtkcam/libmtkcam_streaminfo_plugin-p1stt.so
-vendor/lib64/android.hardware.camera.common-V1-ndk.so
-vendor/lib64/android.hardware.camera.common-V2-ndk.so
-vendor/lib64/android.hardware.camera.device-V3-ndk.so
-vendor/lib64/android.hardware.camera.metadata-V3-ndk.so
-vendor/lib64/android.hardware.camera.provider-V3-ndk.so
 vendor/lib64/even_hlt_depth_gc02m1b_IdxMgr.so
 vendor/lib64/even_hlt_depth_gc02m1b_tuning.so
 vendor/lib64/even_hlt_front_s5k4h7_IdxMgr.so
@@ -775,7 +770,6 @@ vendor/lib/mt6768/libdpframework.so:vendor/lib/libdpframework.so
 vendor/lib/mt6768/libmtk_drvb.so:vendor/lib/libmtk_drvb.so
 vendor/lib/mt6768/libnir_neon_driver.so:vendor/lib/libnir_neon_driver.so
 vendor/lib/mt6768/libpq_prot.so:vendor/lib/libpq_prot.so
-vendor/lib/android.hardware.sensors-V2-ndk.so
 vendor/lib/arm.graphics-V1-ndk_platform.so
 vendor/lib/arm.graphics-V5-ndk.so
 vendor/lib/arm.mali.platform-V2-ndk.so
@@ -848,8 +842,6 @@ vendor/lib64/mt6768/libdpframework.so:vendor/lib64/libdpframework.so
 vendor/lib64/mt6768/libmtk_drvb.so:vendor/lib64/libmtk_drvb.so
 vendor/lib64/mt6768/libnir_neon_driver.so:vendor/lib64/libnir_neon_driver.so
 vendor/lib64/mt6768/libpq_prot.so:vendor/lib64/libpq_prot.so
-vendor/lib64/android.hardware.graphics.composer3-V3-ndk.so
-vendor/lib64/android.hardware.sensors-V2-ndk.so
 vendor/lib64/arm.graphics-V1-ndk_platform.so
 vendor/lib64/arm.graphics-V5-ndk.so
 vendor/lib64/arm.mali.platform-V2-ndk.so
@@ -909,7 +901,6 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so
-vendor/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so
 
 # DMC
 vendor/bin/dmc_core
@@ -2279,7 +2270,6 @@ vendor/lib64/libmtkspparser.so
 vendor/lib64/libmtksysutils.so
 vendor/lib64/libverno.so
 vendor/lib64/vendor.mediatek.hardware.clientapi@1.0.so
-vendor/lib64/vendor.mediatek.hardware.lbs@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
@@ -2609,7 +2599,6 @@ vendor/lib64/libtrm.so
 vendor/lib64/libvia-ril.so
 vendor/lib64/libviamipc-ril.so
 vendor/lib64/libwpfa.so
-vendor/lib64/vendor.mediatek.hardware.log@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.assist-V2-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.atci-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.cap-V1-ndk.so
@@ -2628,11 +2617,7 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V2-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
-vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so
-vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
-vendor/lib64/vendor.oplus.hardware.appradioaidl-V1-ndk.so
 vendor/lib64/vendor.oplus.hardware.radio-V1-ndk_platform.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.oplus.hardware.radio-V2-ndk.so
 vendor/lib64/vendor.oplus.hardware.radio.satellite.rsmc-V1-ndk.so
 vendor/lib64/vendor.oplus.hardware.radio.satellite.zb-V2-ndk.so
 
@@ -2816,7 +2801,6 @@ vendor/lib/libapmonitor_vendor.so
 vendor/lib/libwo.so
 vendor/lib/vendor.mediatek.hardware.apmonitor@2.0.so
 vendor/lib/vendor.mediatek.hardware.mdmonitor@1.0.so
-vendor/lib/vendor.mediatek.hardware.netdagent@1.0.so
 vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 vendor/lib64/libapmonitor_vendor.so
 vendor/lib64/libforkexecwrap.so
@@ -2824,4 +2808,3 @@ vendor/lib64/libwifitest.so
 vendor/lib64/libwo.so
 vendor/lib64/vendor.mediatek.hardware.apmonitor@2.0.so
 vendor/lib64/vendor.mediatek.hardware.mdmonitor@1.0.so
-vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
