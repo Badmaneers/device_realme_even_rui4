@@ -51,14 +51,4 @@
             android:title="@string/dc_dimming_title"
             android:summary="@string/dc_dimming_summary" />
     </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/charging_title">
-
-        <SwitchPreferenceCompat
-            android:key="stop_charging"
-            android:defaultValue="false"
-            android:title="@string/stop_charging_title"
-            android:summary="@string/stop_charging_summary" />
-    </PreferenceCategory>
 </PreferenceScreen>
