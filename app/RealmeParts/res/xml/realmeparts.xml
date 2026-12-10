@@ -35,20 +35,4 @@
             android:icon="@drawable/ic_otg_tile"
             android:title="@string/otg_mode_title" />
     </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/display_category">
-
-        <SwitchPreferenceCompat
-            android:key="hbm"
-            android:defaultValue="false"
-            android:title="@string/hbm_title"
-            android:summary="@string/hbm_summary" />
-
-        <SwitchPreferenceCompat
-            android:key="dc_dimming"
-            android:defaultValue="false"
-            android:title="@string/dc_dimming_title"
-            android:summary="@string/dc_dimming_summary" />
-    </PreferenceCategory>
 </PreferenceScreen>

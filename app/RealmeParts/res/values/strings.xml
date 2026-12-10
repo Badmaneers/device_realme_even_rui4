@@ -10,12 +10,6 @@
     <string name="otg_mode_title">Enable USB-OTG</string>
     <string name="tile_otg_mode">Enable USB-OTG</string>
 
-    <string name="display_category">Display</string>
-    <string name="hbm_title">High Brightness Mode</string>
-    <string name="hbm_summary">Increase maximum brightness for outdoor visibility</string>
-    <string name="dc_dimming_title">DC Dimming</string>
-    <string name="dc_dimming_summary">Reduce PWM flicker at low brightness levels</string>
-
     <string name="audio_title">Audio</string>
     <string name="clear_speaker_title">Clear speaker</string>
     <string name="clear_speaker_summary">Play a 60-second audio to clear the speaker</string>

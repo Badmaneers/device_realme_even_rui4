@@ -27,8 +27,6 @@ public class RealmeParts extends SettingsBasePreferenceFragment {
 
         initVibrator();
         initOTG();
-        initHBMToggle();
-        initDcDimming();
     }
 
     private void initVibrator() {
@@ -47,40 +45,6 @@ public class RealmeParts extends SettingsBasePreferenceFragment {
                 sw.setChecked(Utils.getFileValue(path, "0").equals("1"));
                 sw.setOnPreferenceChangeListener((p, v) -> {
                     FileUtils.setValue(path, (Boolean) v ? "1" : "0");
-                    return true;
-                });
-            }
-        }
-    }
-
-    private void initHBMToggle() {
-        SwitchPreferenceCompat sw = findPreference("hbm");
-        if (sw != null) {
-            String path = "/sys/kernel/oplus_display/hbm";
-            sw.setEnabled(Utils.fileWritable(path));
-            if (Utils.fileWritable(path)) {
-                sw.setChecked(Utils.getFileValue(path, "0").equals("1"));
-                sw.setOnPreferenceChangeListener((p, v) -> {
-                    FileUtils.setValue(path, (Boolean) v ? "1" : "0");
-                    return true;
-                });
-            }
-        }
-    }
-
-    private void initDcDimming() {
-        SwitchPreferenceCompat sw = findPreference("dc_dimming");
-        if (sw != null) {
-            String path = "/sys/kernel/oplus_display/dim_dc_alpha";
-            String pathBl = "/sys/kernel/oplus_display/dimlayer_bl_en";
-            boolean supported = Utils.fileWritable(path) && Utils.fileWritable(pathBl);
-            sw.setEnabled(supported);
-            if (supported) {
-                sw.setChecked(Utils.getFileValue(path, "0").equals("1"));
-                sw.setOnPreferenceChangeListener((p, v) -> {
-                    String val = (Boolean) v ? "1" : "0";
-                    FileUtils.setValue(path, val);
-                    FileUtils.setValue(pathBl, val);
                     return true;
                 });
             }
