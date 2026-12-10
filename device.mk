@@ -441,6 +441,7 @@ PRODUCT_PACKAGES += \
 
 # Soong namespaces
  PRODUCT_SOONG_NAMESPACES += \
+    hardware/mediatek/wlan/wifi_hal \
     hardware/mediatek \
     hardware/oplus \
     hardware/lineage/compat \
@@ -498,7 +499,6 @@ PRODUCT_PACKAGES += \
     libbase_shim
 
 # Wi-Fi
-$(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 PRODUCT_PACKAGES += \
     android.hardware.tetheroffload.config@1.0.vendor \
     android.hardware.tetheroffload.control@1.0.vendor \
@@ -507,7 +507,6 @@ PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant.conf \
     hostapd \
-    libwifi-hal-wrapper \
     wlan_assistant
 
 PRODUCT_COPY_FILES += \
