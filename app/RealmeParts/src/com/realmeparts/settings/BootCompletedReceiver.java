@@ -22,12 +22,5 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         if (prefs.getBoolean("otg", false)) {
             FileUtils.setValue("/sys/devices/virtual/oplus_chg/usb/otg_switch", "1");
         }
-        if (prefs.getBoolean("hbm", false)) {
-            FileUtils.setValue("/sys/kernel/oplus_display/hbm", "1");
-        }
-        if (prefs.getBoolean("dc_dimming", false)) {
-            FileUtils.setValue("/sys/kernel/oplus_display/dim_dc_alpha", "1");
-            FileUtils.setValue("/sys/kernel/oplus_display/dimlayer_bl_en", "1");
-        }
     }
 }
