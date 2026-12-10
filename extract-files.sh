@@ -105,6 +105,7 @@ if old in data:
         vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so|\
         vendor/lib64/libmtkcam_grallocutils.so|\
         vendor/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so|\
+        vendor/lib64/android.hardware.camera.device-V3-ndk.so|\
         vendor/lib*/libcodec2_fsr.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "android.hardware.graphics.common-V5-ndk.so" "android.hardware.graphics.common-V7-ndk.so" "${2}"
