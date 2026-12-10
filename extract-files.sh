@@ -74,9 +74,6 @@ function blob_fixup {
         vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
-            ;;
-        vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so)
-            [ "$2" = "" ] && return 0
             grep -q "libcamera_metadata_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcamera_metadata_shim.so" "${2}"
             ;;
         vendor/lib*/hw/vendor.mediatek.hardware.pq_aidl-impl.so)
@@ -151,20 +148,13 @@ with open('$2', 'r+b') as f:
         vendor/lib64/hw/android.hardware.thermal@2.0-impl.so)
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
             ;;
-        system_ext/lib64/libsource.so)
-            grep -q libshim_ui.so "$2" || "$PATCHELF" --add-needed libshim_ui.so "$2"
-            ;;
         vendor/lib*/libmtkcam_stdutils.so)
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "$2"
             ;;
         vendor/bin/mnld|\
         vendor/lib*/libcam.utils.sensorprovider.so)
             [ "$2" = "" ] && return 0
-           "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "android.hardware.sensors@1.0-convert-shared.so" "${2}"
-            ;;
-        vendor/bin/mnld)
-            [ "$2" = "" ] && return 0
-           "${PATCHELF}" --replace-needed "libmnl.so" "libmnl-mtk.so" "${2}"
+            "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "android.hardware.sensors@1.0-convert-shared.so" "${2}"
             ;;
         vendor/lib64/libSQLiteModule_VER_ALL.so|vendor/lib64/lib3a.flash.so)
             [ "$2" = "" ] && return 0
@@ -173,9 +163,6 @@ with open('$2', 'r+b') as f:
         vendor/lib64/libmnl-mtk.so)
             [ "$2" = "" ] && return 0
             grep -q "libcutils.so" "${2}" || "${PATCHELF}" --add-needed "libcutils.so" "${2}"
-            ;;
-        vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service)
-            "$PATCHELF" --replace-needed "android.hardware.power-V2-ndk_platform.so" "android.hardware.power-V2-ndk.so" "$2"
             ;;
         vendor/bin/hw/android.hardware.gnss-service.mediatek|\
         vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so)
@@ -206,6 +193,10 @@ with open(sys.argv[1], "r+b") as f:
         vendor/lib64/hw/hwcomposer.mt6768.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libtinyxml2.so" "libtinyxml2-v34.so" "${2}"
+            ;;
+        vendor/bin/mnld)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libmnl.so" "libmnl-mtk.so" "${2}"
             ;;
     esac
 }
