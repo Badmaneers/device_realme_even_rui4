@@ -2,6 +2,7 @@
 allow system_app vendor_sysfs_usb_supply:dir search;
 allow system_app vendor_sysfs_usb_supply:file r_file_perms;
 allow system_app vendor_sysfs_usb_supply:file w_file_perms;
+allow system_app sysfs_leds:dir search;
 allow system_app sysfs_vibrator:dir search;
 allow system_app sysfs_vibrator:file r_file_perms;
 allow system_app sysfs_vibrator:file w_file_perms;
