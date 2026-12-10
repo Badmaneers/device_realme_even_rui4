@@ -52,6 +52,7 @@ genfscon sysfs /class/oplus_sensor                  u:object_r:vendor_sysfs_oplu
 
 # Oplus
 genfscon proc /oplusVersion                         u:object_r:vendor_proc_oplus_version:s0
+genfscon proc /audio_mainboard                      u:object_r:vendor_proc_oplus_version:s0
 
 # Oplus touch
 genfscon proc /oplus_tp_limit_enable                u:object_r:vendor_proc_display:s0

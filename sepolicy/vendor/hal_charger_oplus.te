@@ -38,6 +38,9 @@ allow hal_charger_oplus vendor_firmware_file:file r_file_perms;
 r_dir_file(hal_charger_oplus, vendor_proc_oplus_version)
 r_dir_file(hal_charger_oplus, sysfs_batteryinfo)
 
+allow hal_charger_oplus block_device:dir search;
+allow hal_charger_oplus oplus_block_device:blk_file r_file_perms;
+
 get_prop(hal_charger_oplus, hwservicemanager_prop)
 
 allow hal_charger_oplus vendor_sysfs_ac_supply:file { read };
