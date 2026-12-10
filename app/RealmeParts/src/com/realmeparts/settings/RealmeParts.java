@@ -29,7 +29,6 @@ public class RealmeParts extends SettingsBasePreferenceFragment {
         initOTG();
         initHBMToggle();
         initDcDimming();
-        initStopCharging();
     }
 
     private void initVibrator() {
@@ -82,22 +81,6 @@ public class RealmeParts extends SettingsBasePreferenceFragment {
                     String val = (Boolean) v ? "1" : "0";
                     FileUtils.setValue(path, val);
                     FileUtils.setValue(pathBl, val);
-                    return true;
-                });
-            }
-        }
-    }
-
-    private void initStopCharging() {
-        SwitchPreferenceCompat sw = findPreference("stop_charging");
-        if (sw != null) {
-            String path = "/sys/class/oplus_chg/battery/stop_charging_enable";
-            sw.setEnabled(Utils.fileWritable(path));
-            if (Utils.fileWritable(path)) {
-                boolean enabled = Utils.getFileValue(path, "0").equals("1");
-                sw.setChecked(enabled);
-                sw.setOnPreferenceChangeListener((p, v) -> {
-                    FileUtils.setValue(path, (Boolean) v ? "0" : "1");
                     return true;
                 });
             }
