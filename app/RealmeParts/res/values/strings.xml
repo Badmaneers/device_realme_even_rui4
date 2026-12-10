@@ -16,10 +16,6 @@
     <string name="dc_dimming_title">DC Dimming</string>
     <string name="dc_dimming_summary">Reduce PWM flicker at low brightness levels</string>
 
-    <string name="charging_title">Charging</string>
-    <string name="stop_charging_title">Stop Charging</string>
-    <string name="stop_charging_summary">Disable battery charging to keep the device powered by the charger only</string>
-
     <string name="audio_title">Audio</string>
     <string name="clear_speaker_title">Clear speaker</string>
     <string name="clear_speaker_summary">Play a 60-second audio to clear the speaker</string>
