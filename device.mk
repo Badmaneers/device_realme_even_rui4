@@ -107,7 +107,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     libcamera_metadata.vendor \
-    libcamera_metadata_shim
+    libcamera_metadata_shim \
+    libmtkcam_metastore_even_shim
 
 # Cgroup
 PRODUCT_COPY_FILES += \
