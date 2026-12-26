@@ -23,6 +23,9 @@ $(call inherit-product, vendor/bcr/bcr.mk)
 # Dolby
 $(call inherit-product, hardware/dolby/dolby.mk)
 
+# OplusCamera
+$(call inherit-product-if-exists, packages/apps/OplusCamera/oplus_camera.mk)
+
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
