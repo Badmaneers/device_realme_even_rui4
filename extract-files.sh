@@ -184,6 +184,17 @@ with open('$2', 'r+b') as f:
         f.write(b'\x1f\x20\x03\xd5')
 "
             ;;
+        vendor/lib64/libmtkcam_3rdparty.customer.so)
+            [ "$2" = "" ] && return 0
+            # Return -EINVAL from OcamMfll::negotiate to bypass crashing Visidon dual-camera blur
+            python3 -c "
+with open('$2', 'r+b') as f:
+    f.seek(0x88020)
+    if f.read(8) == b'\xff\x43\x05\xd1\xfd\x7b\x0f\xa9':
+        f.seek(0x88020)
+        f.write(b'\xa0\x02\x80\x12\xc0\x03\x5f\xd6')
+"
+            ;;
         vendor/lib64/hw/android.hardware.thermal@2.0-impl.so)
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
             ;;
